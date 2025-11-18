@@ -33,7 +33,7 @@ PRINCIPAL_AMOUNT = {
 }
 
 
-app = Flask(__name__, static_folder="static", static_url_path="")
+app = Flask(__name__, static_folder="static", static_url_path="/")
 
 QUOTE_CACHE: Dict[str, Dict[str, Optional[float]]] = {}
 CACHE_TIMESTAMP: float = 0.0
