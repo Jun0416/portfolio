@@ -1,0 +1,8 @@
+ | Name               | Ticker | Amount(KRW) | Percent(%) |
+| ------------------ | ------ | ----------- | ---------- |
+| SPYM               | SPYM   | 3,577,213   | 31.5       |
+| Chevron            | CVX    | 2,299,192   | 20.2       |
+| Nvidia             | NVDA   | 2,207,817   | 19.4       |
+| Coca-Cola          | KO     | 1,861,181   | 16.3       |
+| UnitedHealth Group | UNH    | 1,405,061   | 12.3       |
+

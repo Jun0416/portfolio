@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>적금 포트폴리오</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        margin: 0;
+        padding: 2rem;
+        background: #f4f6fb;
+      }
+      .back-btn {
+        display: inline-block;
+        margin-bottom: 1rem;
+        padding: 0.5rem 1rem;
+        background: #667eea;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+      }
+      .back-btn:hover {
+        background: #5568d3;
+      }
+      h1 {
+        margin-top: 0;
+      }
+      #total-amount {
+        background: linear-gradient(135deg, #f4b400 0%, #d68910 100%);
+        color: white;
+        padding: 1.5rem 2rem;
+        border-radius: 12px;
+        margin: 1.5rem 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+      #total-amount h2 {
+        margin: 0 0 0.5rem 0;
+        font-size: 1rem;
+        font-weight: 500;
+        opacity: 0.9;
+      }
+      #total-amount .amount {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin: 0;
+      }
+      .add-btn {
+        background: #f4b400;
+        color: white;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 1rem;
+        margin-bottom: 1rem;
+        transition: background 0.2s;
+      }
+      .add-btn:hover {
+        background: #d68910;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        margin-top: 1rem;
+      }
+      th,
+      td {
+        padding: 0.75rem 1rem;
+        text-align: left;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      th {
+        background: #f9fafb;
+        font-weight: 600;
+      }
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+      tbody tr:hover {
+        background: #f9fafb;
+      }
+      input[type="number"] {
+        width: 100%;
+        padding: 0.5rem;
+        border: 1px solid #d1d5db;
+        border-radius: 4px;
+        font-size: 1rem;
+        box-sizing: border-box;
+      }
+      input[type="number"]:focus {
+        outline: none;
+        border-color: #f4b400;
+        box-shadow: 0 0 0 3px rgba(244, 180, 0, 0.1);
+      }
+      input[type="date"] {
+        width: 100%;
+        padding: 0.5rem;
+        border: 1px solid #d1d5db;
+        border-radius: 4px;
+        font-size: 1rem;
+        box-sizing: border-box;
+      }
+      input[type="date"]:focus {
+        outline: none;
+        border-color: #f4b400;
+        box-shadow: 0 0 0 3px rgba(244, 180, 0, 0.1);
+      }
+      .total-cell {
+        font-weight: 600;
+        color: #d68910;
+      }
+      .interest-cell {
+        color: #0f9d58;
+        font-weight: 500;
+      }
+      .delete-btn {
+        background: #ef4444;
+        color: white;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.875rem;
+        transition: background 0.2s;
+      }
+      .delete-btn:hover {
+        background: #dc2626;
+      }
+      .actions-cell {
+        width: 100px;
+      }
+      .amount-cell {
+        width: 200px;
+      }
+      .date-cell {
+        width: 180px;
+      }
+      .interest-cell {
+        width: 200px;
+      }
+      .total-cell {
+        width: 200px;
+      }
+      .interest-total-cell {
+        width: 200px;
+        font-weight: 600;
+        color: #0f9d58;
+      }
+      .interest-rate-setting {
+        background: #fff;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .interest-rate-setting label {
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      .interest-rate-setting input {
+        width: 150px;
+        padding: 0.5rem;
+        border: 1px solid #d1d5db;
+        border-radius: 4px;
+        font-size: 1rem;
+      }
+      .button-row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+      .expected-return {
+        background: #fff;
+        padding: 0.75rem 1.5rem;
+        border-radius: 6px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .expected-return label {
+        font-weight: 500;
+        color: #333;
+      }
+      .expected-return .value {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #0f9d58;
+        cursor: pointer;
+      }
+      .expected-return:hover {
+        background: #f9fafb;
+      }
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+      }
+      .modal.active {
+        display: flex;
+      }
+      .modal-content {
+        background: white;
+        padding: 2rem;
+        border-radius: 12px;
+        width: 90%;
+        max-width: 400px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      }
+      .modal-content h2 {
+        margin-top: 0;
+        margin-bottom: 1.5rem;
+      }
+      .form-group {
+        margin-bottom: 1rem;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+      }
+      .form-group input {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 1rem;
+        box-sizing: border-box;
+      }
+      .modal-buttons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+      .modal-buttons button {
+        flex: 1;
+        padding: 0.75rem;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+      .btn-primary {
+        background: #f4b400;
+        color: white;
+      }
+      .btn-primary:hover {
+        background: #d68910;
+      }
+      .btn-secondary {
+        background: #e5e7eb;
+        color: #333;
+      }
+      .btn-secondary:hover {
+        background: #d1d5db;
+      }
+    </style>
+  </head>
+  <body>
+    <a href="/" class="back-btn">← 메인으로</a>
+    <h1>적금 포트폴리오</h1>
+    <div id="total-amount">
+      <h2>총 적금 자산</h2>
+      <p class="amount" id="total-deposit">₩0</p>
+    </div>
+    <div class="interest-rate-setting">
+      <label>기본 이자율:</label>
+      <span style="font-size: 1rem; font-weight: 500; color: #333;">4.9퍼센트</span>
+    </div>
+    <div class="button-row">
+      <button class="add-btn" onclick="addDeposit()">+ 내역 추가</button>
+      <div class="expected-return" onclick="openExpectedReturnModal()">
+        <label>예상수익:</label>
+        <span class="value" id="expected-return">클릭하여 계산</span>
+      </div>
+    </div>
+    
+    <!-- 예상수익 계산 모달 -->
+    <div id="expectedReturnModal" class="modal">
+      <div class="modal-content">
+        <h2>예상수익 계산</h2>
+        <div class="form-group">
+          <label for="targetDate">목표 날짜</label>
+          <input type="date" id="targetDate" onchange="calculateExpectedReturn()" />
+        </div>
+        <div class="form-group">
+          <label>예상 이자:</label>
+          <div style="font-size: 1.5rem; font-weight: 600; color: #0f9d58; padding: 0.5rem 0;" id="modal-expected-return">₩0</div>
+        </div>
+        <div class="modal-buttons">
+          <button class="btn-secondary" onclick="closeExpectedReturnModal()">닫기</button>
+          <button class="btn-primary" onclick="calculateExpectedReturn()">계산</button>
+        </div>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>금액</th>
+          <th>날짜</th>
+          <th>이자</th>
+          <th>원금</th>
+          <th>이자 총액</th>
+          <th class="actions-cell">작업</th>
+        </tr>
+      </thead>
+      <tbody id="deposit-body">
+        <tr>
+          <td colspan="6" style="text-align: center; color: #999; padding: 2rem;">
+            내역이 없습니다. 위의 "내역 추가" 버튼을 클릭하여 추가하세요.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <script>
+      const STORAGE_KEY = 'deposit_data';
+      const INTEREST_RATE_KEY = 'base_interest_rate';
+      const EXCHANGE_RATE_CACHE_KEY = 'exchange_rate_cache';
+      const EXCHANGE_RATE_CACHE_TTL = 5 * 60 * 1000; // 5분
+      let deposits = [];
+      let exchangeRate = null;
+      let baseInterestRate = 4.9; // 기본 연이자율 (%)
+
+      // 페이지 로드 시 저장된 데이터 불러오기
+      function loadDeposits() {
+        // 이자율은 고정값 4.9%
+        baseInterestRate = 4.9;
+        
+        // 적금 내역 불러오기
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          try {
+            deposits = JSON.parse(saved);
+            renderDeposits();
+            updateTotal();
+          } catch (e) {
+            console.error('Failed to load deposits:', e);
+          }
+        }
+      }
+
+      // 적금 내역 저장
+      function saveDeposits() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(deposits));
+      }
+
+      // 내역 추가
+      function addDeposit() {
+        const tbody = document.getElementById('deposit-body');
+        
+        // 빈 메시지 행 제거
+        if (tbody.children.length === 1 && tbody.children[0].querySelector('td[colspan]')) {
+          tbody.innerHTML = '';
+        }
+
+        const id = Date.now();
+        const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD 형식
+        deposits.push({
+          id: id,
+          amount: 0,
+          date: today
+        });
+
+        saveDeposits();
+        renderDeposits();
+      }
+
+      // 내역 삭제
+      function deleteDeposit(id) {
+        deposits = deposits.filter(d => d.id !== id);
+        saveDeposits();
+        renderDeposits();
+        updateTotal();
+      }
+
+      // 금액 변경
+      function updateAmount(id, value) {
+        const deposit = deposits.find(d => d.id === id);
+        if (!deposit) return;
+
+        deposit.amount = parseFloat(value) || 0;
+        saveDeposits();
+        renderDeposits();
+        updateTotal();
+      }
+
+      // 날짜 변경
+      function updateDate(id, value) {
+        const deposit = deposits.find(d => d.id === id);
+        if (!deposit) return;
+
+        deposit.date = value;
+        saveDeposits();
+        renderDeposits();
+        updateTotal();
+      }
+
+
+      // 날짜 차이 계산 (일 단위)
+      function getDaysDifference(dateString) {
+        if (!dateString) return 0;
+        const depositDate = new Date(dateString);
+        const today = new Date();
+        const diffTime = today - depositDate;
+        const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+        return Math.max(0, diffDays); // 음수 방지
+      }
+
+      // 이자 계산 (날짜 기준, 복리 계산)
+      function calculateInterest(amount, dateString) {
+        if (!amount || !dateString || !baseInterestRate) return 0;
+        const days = getDaysDifference(dateString);
+        const years = days / 365; // 일수를 연수로 변환
+        const rate = baseInterestRate / 100; // 이자율을 소수로 변환
+        // 복리 계산: 원금 × (1 + 이자율)^기간 - 원금
+        return amount * (Math.pow(1 + rate, years) - 1);
+      }
+
+
+
+      // 원화 포맷팅
+      function formatKRW(amount) {
+        if (!amount && amount !== 0) return "-";
+        return `₩${Math.round(amount).toLocaleString()}`;
+      }
+
+      // 적금 내역 렌더링
+      function renderDeposits() {
+        const tbody = document.getElementById('deposit-body');
+        
+        if (deposits.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="5" style="text-align: center; color: #999; padding: 2rem;">
+                내역이 없습니다. 위의 "내역 추가" 버튼을 클릭하여 추가하세요.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = deposits.map((deposit, index) => {
+          const interest = calculateInterest(deposit.amount, deposit.date);
+          const dateValue = deposit.date || new Date().toISOString().split('T')[0];
+          
+          // 원금 총액 계산 (현재 행까지의 누적)
+          let totalPrincipal = 0;
+          for (let i = 0; i <= index; i++) {
+            totalPrincipal += deposits[i].amount || 0;
+          }
+          
+          // 이자 총액 계산 (현재 행까지의 누적)
+          let totalInterest = 0;
+          for (let i = 0; i <= index; i++) {
+            const rowInterest = calculateInterest(deposits[i].amount, deposits[i].date);
+            totalInterest += rowInterest;
+          }
+
+          return `
+            <tr>
+              <td class="amount-cell">
+                <input 
+                  type="number" 
+                  step="0.01" 
+                  min="0"
+                  value="${deposit.amount || ''}" 
+                  placeholder="0.00"
+                  onchange="updateAmount(${deposit.id}, this.value)"
+                />
+              </td>
+              <td class="date-cell">
+                <input 
+                  type="date" 
+                  value="${dateValue}" 
+                  onchange="updateDate(${deposit.id}, this.value)"
+                />
+              </td>
+              <td class="interest-cell">${formatKRW(interest)}</td>
+              <td class="total-cell">${formatKRW(totalPrincipal)}</td>
+              <td class="interest-total-cell">${formatKRW(totalInterest)}</td>
+              <td class="actions-cell">
+                <button class="delete-btn" onclick="deleteDeposit(${deposit.id})">삭제</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        updateTotal();
+      }
+
+      // 총액 업데이트 (원금 + 이자 합계)
+      function updateTotal() {
+        const totalElement = document.getElementById('total-deposit');
+        let totalPrincipal = 0; // 원금 합계
+        let totalInterest = 0;   // 이자 합계
+        
+        deposits.forEach(deposit => {
+          const principal = deposit.amount || 0;
+          const interest = calculateInterest(deposit.amount, deposit.date);
+          totalPrincipal += principal;
+          totalInterest += interest;
+        });
+
+        // 총액 = 원금 + 이자
+        const finalTotal = totalPrincipal + totalInterest;
+        totalElement.textContent = formatKRW(finalTotal);
+        
+        // 메인 페이지에서 사용할 수 있도록 저장
+        localStorage.setItem('deposit_total', finalTotal.toString());
+      }
+
+      // 환율 가져오기 (캐시 확인)
+      function getCachedExchangeRate() {
+        try {
+          const cached = localStorage.getItem(EXCHANGE_RATE_CACHE_KEY);
+          if (cached) {
+            const { rate, timestamp } = JSON.parse(cached);
+            const now = Date.now();
+            if (now - timestamp < EXCHANGE_RATE_CACHE_TTL) {
+              return rate;
+            }
+          }
+        } catch (e) {
+          console.error('Failed to load cached exchange rate:', e);
+        }
+        return null;
+      }
+
+      // 환율 캐시 저장
+      function cacheExchangeRate(rate) {
+        try {
+          localStorage.setItem(EXCHANGE_RATE_CACHE_KEY, JSON.stringify({
+            rate: rate,
+            timestamp: Date.now()
+          }));
+        } catch (e) {
+          console.error('Failed to cache exchange rate:', e);
+        }
+      }
+
+      // 환율 가져오기
+      async function fetchExchangeRate() {
+        // 캐시된 환율 확인
+        const cachedRate = getCachedExchangeRate();
+        if (cachedRate) {
+          exchangeRate = cachedRate;
+          return;
+        }
+
+        // 여러 API 시도
+        const apis = [
+          // ExchangeRate-API (무료, 가장 안정적)
+          async () => {
+            const response = await fetch('https://api.exchangerate-api.com/v4/latest/USD');
+            if (!response.ok) throw new Error('API error');
+            const data = await response.json();
+            return data.rates.KRW;
+          },
+          // ExchangeRate-API 대체 엔드포인트
+          async () => {
+            const response = await fetch('https://open.er-api.com/v6/latest/USD');
+            if (!response.ok) throw new Error('API error');
+            const data = await response.json();
+            return data.rates.KRW;
+          },
+          // Frankfurter API
+          async () => {
+            const response = await fetch('https://api.frankfurter.app/latest?from=USD&to=KRW');
+            if (!response.ok) throw new Error('API error');
+            const data = await response.json();
+            return data.rates.KRW;
+          }
+        ];
+
+        // 첫 번째 API 시도
+        try {
+          const rate = await apis[0]();
+          exchangeRate = rate;
+          cacheExchangeRate(rate);
+          return;
+        } catch (e) {
+          console.log('First API failed, trying alternatives...', e);
+        }
+
+        // 대체 API 시도
+        for (let i = 1; i < apis.length; i++) {
+          try {
+            const rate = await apis[i]();
+            exchangeRate = rate;
+            cacheExchangeRate(rate);
+            return;
+          } catch (e) {
+            console.log(`API ${i + 1} failed:`, e);
+          }
+        }
+      }
+
+      // 예상수익 모달 열기
+      function openExpectedReturnModal() {
+        document.getElementById("expectedReturnModal").classList.add("active");
+        // 오늘 날짜를 기본값으로 설정
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById("targetDate").value = today;
+        // 자동으로 계산
+        calculateExpectedReturn();
+      }
+      
+      // 예상수익 모달 닫기
+      function closeExpectedReturnModal() {
+        document.getElementById("expectedReturnModal").classList.remove("active");
+      }
+      
+      // 예상수익 계산
+      function calculateExpectedReturn() {
+        const targetDateStr = document.getElementById("targetDate").value;
+        if (!targetDateStr) {
+          document.getElementById("modal-expected-return").textContent = "날짜를 선택해주세요";
+          return;
+        }
+        
+        const targetDate = new Date(targetDateStr);
+        
+        let totalExpectedInterest = 0;
+        const rate = baseInterestRate / 100;
+        
+        deposits.forEach(deposit => {
+          if (!deposit.amount || !deposit.date) return;
+          
+          const depositDate = new Date(deposit.date);
+          
+          // 입금일이 목표 날짜보다 나중이면 이자 없음
+          if (depositDate > targetDate) return;
+          
+          // 입금일부터 목표 날짜까지의 기간 계산
+          const days = Math.floor((targetDate - depositDate) / (1000 * 60 * 60 * 24));
+          const years = Math.max(0, days / 365);
+          
+          // 복리 이자 계산: 원금 × (1 + 이자율)^기간 - 원금
+          const interest = deposit.amount * (Math.pow(1 + rate, years) - 1);
+          totalExpectedInterest += interest;
+        });
+        
+        // 모달에만 표시
+        document.getElementById("modal-expected-return").textContent = formatKRW(totalExpectedInterest);
+        
+        // 예상수익 칸은 기본 텍스트 유지
+        document.getElementById("expected-return").textContent = "클릭하여 계산";
+      }
+      
+      // 페이지 로드 시 실행
+      // DOM이 준비된 후 실행
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function() {
+          loadDeposits();
+          fetchExchangeRate();
+        });
+      } else {
+        loadDeposits();
+        fetchExchangeRate();
+      }
+      
+      // 5분마다 환율 업데이트
+      setInterval(fetchExchangeRate, EXCHANGE_RATE_CACHE_TTL);
+    </script>
+  </body>
+</html>
