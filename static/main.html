@@ -91,6 +91,39 @@
         font-size: 3.5rem;
         font-weight: 700;
         margin: 0;
+        word-break: break-word;
+        overflow-wrap: break-word;
+      }
+      @media (max-width: 768px) {
+        body {
+          padding: 1rem;
+        }
+        h1 {
+          font-size: 1.75rem;
+          margin-bottom: 2rem;
+        }
+        .total-amount-card {
+          padding: 1.5rem 1.5rem;
+        }
+        .total-amount-card h2 {
+          font-size: 1rem;
+        }
+        .total-amount-card .amount {
+          font-size: 2rem;
+        }
+        .portfolio-grid {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+        .portfolio-card {
+          padding: 1.5rem;
+        }
+        .portfolio-icon {
+          font-size: 3rem;
+        }
+        .portfolio-card h2 {
+          font-size: 1.5rem;
+        }
       }
     </style>
   </head>

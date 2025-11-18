@@ -271,6 +271,98 @@
       .btn-secondary:hover {
         background: #d1d5db;
       }
+      @media (max-width: 768px) {
+        body {
+          padding: 1rem;
+        }
+        h1 {
+          font-size: 1.5rem;
+        }
+        table {
+          font-size: 0.875rem;
+          display: block;
+          overflow-x: auto;
+          white-space: nowrap;
+          -webkit-overflow-scrolling: touch;
+        }
+        th, td {
+          padding: 0.5rem 0.75rem;
+          white-space: nowrap;
+          max-width: 150px;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        th:first-child, td:first-child {
+          position: sticky;
+          left: 0;
+          background: #fff;
+          z-index: 1;
+        }
+        th:first-child {
+          background: #f9fafb;
+        }
+        #total-amount {
+          padding: 1rem 1.5rem;
+        }
+        #total-amount h2 {
+          font-size: 0.875rem;
+        }
+        #total-amount .amount {
+          font-size: 1.75rem;
+          word-break: break-word;
+          overflow-wrap: break-word;
+        }
+        input[type="number"] {
+          font-size: 0.875rem;
+          padding: 0.4rem;
+          min-width: 100px;
+        }
+        input[type="date"] {
+          font-size: 0.875rem;
+          padding: 0.4rem;
+        }
+        .amount-cell, .date-cell, .interest-cell, .total-cell, .interest-total-cell {
+          min-width: 100px;
+        }
+        .actions-cell {
+          min-width: 80px;
+        }
+        .delete-btn {
+          padding: 0.4rem 0.75rem;
+          font-size: 0.8rem;
+        }
+        .button-row {
+          flex-direction: column;
+          gap: 0.75rem;
+        }
+        .add-btn {
+          width: 100%;
+          font-size: 0.9rem;
+        }
+        .expected-return {
+          width: 100%;
+          padding: 0.75rem 1rem;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.5rem;
+        }
+        .expected-return .value {
+          font-size: 1rem;
+          word-break: break-word;
+        }
+        .interest-rate-setting {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.5rem;
+        }
+        .modal-content {
+          width: 95%;
+          padding: 1.5rem;
+        }
+        .modal-content h2 {
+          font-size: 1.25rem;
+        }
+      }
     </style>
   </head>
   <body>

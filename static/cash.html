@@ -148,6 +148,71 @@
         margin-top: 0.5rem;
         opacity: 0.9;
       }
+      @media (max-width: 768px) {
+        body {
+          padding: 1rem;
+        }
+        h1 {
+          font-size: 1.5rem;
+        }
+        table {
+          font-size: 0.875rem;
+          display: block;
+          overflow-x: auto;
+          white-space: nowrap;
+          -webkit-overflow-scrolling: touch;
+        }
+        th, td {
+          padding: 0.5rem 0.75rem;
+          white-space: nowrap;
+          max-width: 150px;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        th:first-child, td:first-child {
+          position: sticky;
+          left: 0;
+          background: #fff;
+          z-index: 1;
+        }
+        th:first-child {
+          background: #f9fafb;
+        }
+        #total-amount {
+          padding: 1rem 1.5rem;
+        }
+        #total-amount h2 {
+          font-size: 0.875rem;
+        }
+        #total-amount .amount {
+          font-size: 1.75rem;
+          word-break: break-word;
+          overflow-wrap: break-word;
+        }
+        input[type="number"] {
+          font-size: 0.875rem;
+          padding: 0.4rem;
+          min-width: 100px;
+        }
+        select {
+          font-size: 0.875rem;
+          padding: 0.4rem;
+        }
+        .amount-cell, .type-cell, .total-cell {
+          min-width: 100px;
+        }
+        .actions-cell {
+          min-width: 80px;
+        }
+        .delete-btn {
+          padding: 0.4rem 0.75rem;
+          font-size: 0.8rem;
+        }
+        .add-btn {
+          width: 100%;
+          font-size: 0.9rem;
+        }
+      }
     </style>
   </head>
   <body>

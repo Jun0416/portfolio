@@ -297,6 +297,85 @@
         opacity: 0.8;
         color: #fbbf24;
       }
+      @media (max-width: 768px) {
+        body {
+          padding: 1rem;
+        }
+        h1 {
+          font-size: 1.5rem;
+        }
+        table {
+          font-size: 0.875rem;
+          display: block;
+          overflow-x: auto;
+          white-space: nowrap;
+          -webkit-overflow-scrolling: touch;
+        }
+        th, td {
+          padding: 0.5rem 0.75rem;
+          white-space: nowrap;
+          max-width: 150px;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        th:first-child, td:first-child {
+          position: sticky;
+          left: 0;
+          background: #fff;
+          z-index: 1;
+        }
+        th:first-child {
+          background: #f9fafb;
+        }
+        #total-amount {
+          padding: 1rem 1.5rem;
+        }
+        #total-amount h2 {
+          font-size: 0.875rem;
+        }
+        #total-amount .amount {
+          font-size: 1.75rem;
+          word-break: break-word;
+          overflow-wrap: break-word;
+        }
+        #total-amount .details {
+          font-size: 0.8rem;
+          gap: 1rem;
+        }
+        #total-amount .detail-value {
+          font-size: 0.95rem;
+        }
+        .button-group {
+          flex-direction: column;
+          width: 100%;
+        }
+        .add-stock-btn, .delete-mode-btn {
+          width: 100%;
+          margin-left: 0;
+          margin-bottom: 0.5rem;
+        }
+        .exchange-rate {
+          padding: 0.5rem 1rem;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.5rem;
+        }
+        .exchange-rate-value {
+          font-size: 1rem;
+          word-break: break-word;
+        }
+        .shares-control {
+          flex-direction: column;
+          gap: 0.25rem;
+        }
+        .shares-count {
+          font-size: 0.875rem;
+        }
+        input[type="number"] {
+          font-size: 0.875rem;
+          padding: 0.4rem;
+        }
+      }
     </style>
   </head>
   <body>
