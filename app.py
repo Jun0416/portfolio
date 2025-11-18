@@ -119,22 +119,22 @@ def fetch_quotes(tickers: List[str]) -> Tuple[Dict[str, Dict[str, Optional[float
 
 
 @app.route("/")
-def root() -> str:
+def root():
     return send_from_directory(app.static_folder, "main.html")
 
 
 @app.route("/stock")
-def stock() -> str:
+def stock():
     return send_from_directory(app.static_folder, "stock.html")
 
 
 @app.route("/cash")
-def cash() -> str:
+def cash():
     return send_from_directory(app.static_folder, "cash.html")
 
 
 @app.route("/deposit")
-def deposit() -> str:
+def deposit():
     return send_from_directory(app.static_folder, "deposit.html")
 
 
